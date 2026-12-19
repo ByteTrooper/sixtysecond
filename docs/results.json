@@ -1,0 +1,321 @@
+{
+ "generated_at": "2026-12-19 08:34 UTC",
+ "role": {
+  "title": "AI Engineer, AI Agents (Healthcare)",
+  "company": "100ms",
+  "url": "https://jobs.lever.co/100ms/4c9f19c7-4432-4394-ba93-167319c68adc",
+  "family": "ml",
+  "questions": [
+   {
+    "text": "Tell me about an evaluation you built. What did it catch that a human review missed?"
+   },
+   {
+    "text": "Describe a model you shipped and then had to change. What told you it was wrong?"
+   },
+   {
+    "text": "How do you separate a retrieval problem from a generation problem when the answer is bad?"
+   }
+  ]
+ },
+ "candidates": [
+  {
+   "label": "Strong candidate (fixture)",
+   "file": "fixtures/transcripts/strong.txt",
+   "score": 77.4,
+   "verdict": "advance",
+   "delivery": {
+    "words": 230,
+    "seconds": 80,
+    "wpm": 172.5,
+    "filler_rate": 0.8
+   },
+   "answers": [
+    {
+     "index": 1,
+     "question": "Tell me about an evaluation you built. What did it catch that a human review missed?",
+     "family": "ml",
+     "keywords": [
+      "eval",
+      "precision",
+      "recall",
+      "baseline",
+      "prompt",
+      "retrieval",
+      "judge",
+      "label"
+     ],
+     "at": 5,
+     "answer": "I built a tool-calling evaluation from 75 real call logs, and a model wrote 212 turns anchored on those logs. Rules scored the numbers, dates and pincodes, and a model judged the names and free text. Two reviewers disagreed on 18 of 230 labels, so I dropped those rather than pick a winner. It caught a model that looked good on average but failed every mid-call language switch, which human review had missed because reviewers only listened to the English calls.",
+     "rubric": {
+      "criteria": {
+       "coverage": 3.75,
+       "specificity": 5.0,
+       "structure": 5.0,
+       "length": 5.0,
+       "pace": 3.5
+      },
+      "score": 4.34,
+      "words": 81,
+      "seconds": 26,
+      "wpm": 186.9,
+      "filler_rate": 2.5
+     }
+    },
+    {
+     "index": 2,
+     "question": "Describe a model you shipped and then had to change. What told you it was wrong?",
+     "family": "ml",
+     "keywords": [
+      "eval",
+      "precision",
+      "recall",
+      "baseline",
+      "prompt",
+      "retrieval",
+      "judge",
+      "label"
+     ],
+     "at": 35,
+     "answer": "I shipped GPT-4.1 into a voice bot and changed it three weeks later. What told me was the tail, not the average: translated turns were at 1.8 seconds against a 1.2 second budget, while the median looked fine at 1.0. I added a fallback route for translated turns and the tail came down to 1.3. The lesson I kept was to judge a model on p95 per language, never on the mean.",
+     "rubric": {
+      "criteria": {
+       "coverage": 1.25,
+       "specificity": 5.0,
+       "structure": 5.0,
+       "length": 5.0,
+       "pace": 3.5
+      },
+      "score": 3.46,
+      "words": 72,
+      "seconds": 24,
+      "wpm": 180.0,
+      "filler_rate": 0.0
+     }
+    },
+    {
+     "index": 3,
+     "question": "How do you separate a retrieval problem from a generation problem when the answer is bad?",
+     "family": "ml",
+     "keywords": [
+      "eval",
+      "precision",
+      "recall",
+      "baseline",
+      "prompt",
+      "retrieval",
+      "judge",
+      "label"
+     ],
+     "at": 63,
+     "answer": "I run the same question twice. Once with the retrieved chunks printed out, and once with those chunks pasted into the prompt as plain text. If the answer improves when the text is pasted, the retrieval is the problem. If it stays wrong with perfect context, it is the prompt or the model. That split took our bad answers from 30 percent to 9 percent in one afternoon, and it is the first thing I check now.",
+     "rubric": {
+      "criteria": {
+       "coverage": 3.75,
+       "specificity": 3.5,
+       "structure": 2.5,
+       "length": 5.0,
+       "pace": 5.0
+      },
+      "score": 3.81,
+      "words": 77,
+      "seconds": 30,
+      "wpm": 154.0,
+      "filler_rate": 0.0
+     }
+    }
+   ],
+   "card": {
+    "verdict": "advance",
+    "verdict_line": "Advance to a real conversation.",
+    "score": 77.4,
+    "strengths": [
+     {
+      "question": "Tell me about an evaluation you built. What did it catch that a human review missed?",
+      "at": 5,
+      "quote": "I built a tool-calling evaluation from 75 real call logs, and a model wrote 212 turns anchored on those logs. Rules scored the numbers, dates and pincodes, and a model judged the...",
+      "why": "Concrete numbers, so the claim can be checked."
+     },
+     {
+      "question": "How do you separate a retrieval problem from a generation problem when the answer is bad?",
+      "at": 63,
+      "quote": "I run the same question twice. Once with the retrieved chunks printed out, and once with those chunks pasted into the prompt as plain text. If the answer improves when the text is...",
+      "why": "Clear enough to follow, without the specifics a screen wants."
+     },
+     {
+      "question": "Describe a model you shipped and then had to change. What told you it was wrong?",
+      "at": 35,
+      "quote": "I shipped GPT-4.1 into a voice bot and changed it three weeks later. What told me was the tail, not the average: translated turns were at 1.8 seconds against a 1.2 second budget,...",
+      "why": "Concrete numbers, so the claim can be checked."
+     }
+    ],
+    "risks": [
+     {
+      "question": "Describe a model you shipped and then had to change. What told you it was wrong?",
+      "at": 35,
+      "quote": "I shipped GPT-4.1 into a voice bot and changed it three weeks later. What told me was the tail, not the average: translated turns were at 1.8 seconds against a 1.2 second budget,...",
+      "why": "Missed what the question was actually asking."
+     }
+    ],
+    "decisive": {
+     "question": "Tell me about an evaluation you built. What did it catch that a human review missed?",
+     "at": 5,
+     "quote": "I built a tool-calling evaluation from 75 real call logs, and a model wrote 212 turns anchored on those logs. Rules scored the numbers, dates and pincodes, and a model judged the...",
+     "score": 4.34,
+     "why": "This answer sat furthest from the candidate's own average, which is what a recruiter ends up remembering."
+    },
+    "delivery": {
+     "words": 230,
+     "seconds": 80,
+     "wpm": 172.5,
+     "filler_rate": 0.8
+    }
+   }
+  },
+  {
+   "label": "Weak candidate (fixture)",
+   "file": "fixtures/transcripts/weak.txt",
+   "score": 43.8,
+   "verdict": "reject",
+   "delivery": {
+    "words": 122,
+    "seconds": 45,
+    "wpm": 162.7,
+    "filler_rate": 3.1
+   },
+   "answers": [
+    {
+     "index": 1,
+     "question": "Tell me about an evaluation you built. What did it catch that a human review missed?",
+     "family": "ml",
+     "keywords": [
+      "eval",
+      "precision",
+      "recall",
+      "baseline",
+      "prompt",
+      "retrieval",
+      "judge",
+      "label"
+     ],
+     "at": 5,
+     "answer": "Um, we had an evaluation, yes. It was kind of a normal eval where we looked at the answers and scored them. I think it caught some things, you know, like the model was not always right. It was useful overall for the team.",
+     "rubric": {
+      "criteria": {
+       "coverage": 1.25,
+       "specificity": 0.0,
+       "structure": 2.5,
+       "length": 5.0,
+       "pace": 5.0
+      },
+      "score": 2.06,
+      "words": 44,
+      "seconds": 16,
+      "wpm": 165.0,
+      "filler_rate": 6.8
+     }
+    },
+    {
+     "index": 2,
+     "question": "Describe a model you shipped and then had to change. What told you it was wrong?",
+     "family": "ml",
+     "keywords": [
+      "eval",
+      "precision",
+      "recall",
+      "baseline",
+      "prompt",
+      "retrieval",
+      "judge",
+      "label"
+     ],
+     "at": 25,
+     "answer": "We shipped a model and then we changed it later because it was not working well. The team looked at it and we decided to try something else. It got better after that, I guess. It was mostly a team decision.",
+     "rubric": {
+      "criteria": {
+       "coverage": 0.0,
+       "specificity": 0.0,
+       "structure": 3.5,
+       "length": 5.0,
+       "pace": 5.0
+      },
+      "score": 1.77,
+      "words": 41,
+      "seconds": 15,
+      "wpm": 164.0,
+      "filler_rate": 2.4
+     }
+    },
+    {
+     "index": 3,
+     "question": "How do you separate a retrieval problem from a generation problem when the answer is bad?",
+     "family": "ml",
+     "keywords": [
+      "eval",
+      "precision",
+      "recall",
+      "baseline",
+      "prompt",
+      "retrieval",
+      "judge",
+      "label"
+     ],
+     "at": 44,
+     "answer": "That is a good question. Usually you check both of them. If the retrieval is bad then you fix the retrieval, and if the generation is bad you fix the prompt. We did that and it improved.",
+     "rubric": {
+      "criteria": {
+       "coverage": 3.75,
+       "specificity": 0.0,
+       "structure": 2.5,
+       "length": 3.0,
+       "pace": 5.0
+      },
+      "score": 2.74,
+      "words": 37,
+      "seconds": 14,
+      "wpm": 158.6,
+      "filler_rate": 0.0
+     }
+    }
+   ],
+   "card": {
+    "verdict": "reject",
+    "verdict_line": "Reject. The answers did not show the work.",
+    "score": 43.8,
+    "strengths": [],
+    "risks": [
+     {
+      "question": "Describe a model you shipped and then had to change. What told you it was wrong?",
+      "at": 25,
+      "quote": "We shipped a model and then we changed it later because it was not working well. The team looked at it and we decided to try something else. It got better after that, I guess. It...",
+      "why": "No number anywhere, so the size of the work is unknowable."
+     },
+     {
+      "question": "Tell me about an evaluation you built. What did it catch that a human review missed?",
+      "at": 5,
+      "quote": "Um, we had an evaluation, yes. It was kind of a normal eval where we looked at the answers and scored them. I think it caught some things, you know, like the model was not always...",
+      "why": "No number anywhere, so the size of the work is unknowable."
+     },
+     {
+      "question": "How do you separate a retrieval problem from a generation problem when the answer is bad?",
+      "at": 44,
+      "quote": "That is a good question. Usually you check both of them. If the retrieval is bad then you fix the retrieval, and if the generation is bad you fix the prompt. We did that and it...",
+      "why": "No number anywhere, so the size of the work is unknowable."
+     }
+    ],
+    "decisive": {
+     "question": "How do you separate a retrieval problem from a generation problem when the answer is bad?",
+     "at": 44,
+     "quote": "That is a good question. Usually you check both of them. If the retrieval is bad then you fix the retrieval, and if the generation is bad you fix the prompt. We did that and it...",
+     "score": 2.74,
+     "why": "This answer sat furthest from the candidate's own average, which is what a recruiter ends up remembering."
+    },
+    "delivery": {
+     "words": 122,
+     "seconds": 45,
+     "wpm": 162.7,
+     "filler_rate": 3.1
+    }
+   }
+  }
+ ]
+}

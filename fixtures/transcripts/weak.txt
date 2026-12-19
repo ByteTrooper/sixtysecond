@@ -1,0 +1,6 @@
+[00:00] interviewer: Tell me about an evaluation you built. What did it catch that a human review missed?
+[00:05] candidate: Um, we had an evaluation, yes. It was kind of a normal eval where we looked at the answers and scored them. I think it caught some things, you know, like the model was not always right. It was useful overall for the team.
+[00:21] interviewer: Describe a model you shipped and then had to change. What told you it was wrong?
+[00:25] candidate: We shipped a model and then we changed it later because it was not working well. The team looked at it and we decided to try something else. It got better after that, I guess. It was mostly a team decision.
+[00:40] interviewer: How do you separate a retrieval problem from a generation problem when the answer is bad?
+[00:44] candidate: That is a good question. Usually you check both of them. If the retrieval is bad then you fix the retrieval, and if the generation is bad you fix the prompt. We did that and it improved.

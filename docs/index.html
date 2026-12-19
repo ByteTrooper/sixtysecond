@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sixtysecond</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --panel-2:#161b22; --line:#232a33; --text:#e6edf3;
+          --muted:#8b96a5; --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width: 1060px; margin:0 auto; padding:40px 22px 80px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:34px; line-height:1.15; margin:14px 0 8px; letter-spacing:-.02em; }
+  h2 { font-size:18px; margin:40px 0 12px; }
+  h3 { font-size:13px; margin:0 0 8px; color:var(--muted); font-weight:600;
+       letter-spacing:.06em; text-transform:uppercase; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:720px; }
+  .qs { display:grid; gap:8px; margin-top:14px; }
+  .q { border:1px solid var(--line); background:var(--panel); border-radius:9px; padding:11px 14px;
+       font-size:14px; }
+  .q .n { font:600 11px/1 ui-monospace,Menlo,monospace; color:var(--accent); margin-right:8px; }
+
+  .cards { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px; }
+  .cand { border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:18px;
+          cursor:pointer; text-align:left; color:inherit; font:inherit; }
+  .cand[aria-pressed="true"] { border-color:#3d4a5a; background:var(--panel-2); }
+  .cand .top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .cand .score { font:700 34px/1 ui-monospace,Menlo,monospace; }
+  .cand .score small { font-size:13px; color:var(--muted); font-weight:400; }
+  .cand .verdict { font:600 11px/1 ui-monospace,Menlo,monospace; letter-spacing:.1em;
+                   text-transform:uppercase; padding:5px 8px; border-radius:5px; border:1px solid; }
+  .verdict.advance { color:var(--green); border-color:#1c4429; background:#10251a; }
+  .verdict.hold { color:var(--amber); border-color:#4a3a12; background:#241d0c; }
+  .verdict.reject { color:var(--red); border-color:#52201d; background:#2a1210; }
+  .cand .line { color:var(--muted); font-size:13px; margin-top:8px; }
+  .cand .stats { display:flex; gap:14px; margin-top:12px; font:11px/1.4 ui-monospace,Menlo,monospace;
+                 color:#6f7b8a; flex-wrap:wrap; }
+
+  .panel { margin-top:18px; border:1px solid var(--line); border-radius:12px; background:var(--panel);
+           padding:20px; }
+  .answer { border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:10px;
+            background:var(--panel); }
+  .answer .head { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+  .answer .qt { font-weight:600; font-size:14px; }
+  .answer .sc { font:700 18px/1 ui-monospace,Menlo,monospace; }
+  .answer .say { margin-top:10px; padding:10px 12px; border-left:2px solid #2b3441; background:#0e1217;
+                 font:12px/1.65 ui-monospace,Menlo,monospace; color:#a7b3c2; }
+  .crit { display:grid; grid-template-columns:110px 1fr 42px; gap:10px; align-items:center;
+          margin-top:8px; font:11px/1.4 ui-monospace,Menlo,monospace; color:#8b96a5; }
+  .bar { height:4px; background:#1d242c; border-radius:3px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--accent); border-radius:3px; }
+  .moments { display:grid; gap:8px; }
+  .moment { border:1px solid var(--line); border-radius:9px; padding:11px 13px; background:var(--panel-2); }
+  .moment .qt { font-size:13px; font-weight:600; }
+  .moment .why { font-size:13px; color:var(--muted); margin-top:4px; }
+  .moment .at { font:11px/1 ui-monospace,Menlo,monospace; color:#5a6675; }
+  code { font:12px/1.5 ui-monospace,Menlo,monospace; background:#1a2028; padding:1px 5px; border-radius:4px; }
+  footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line);
+           font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+  @media (max-width:760px){ .cards{grid-template-columns:1fr} h1{font-size:27px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">sixtysecond</div>
+  <h1>A 60 second voice screen, a rubric, and a card a recruiter can act on.</h1>
+  <p class="sub">Three questions generated from the role, scored on what the answer contained and how it was delivered, then reduced to one page: advance, hold or reject, with the moments that decided it.</p>
+
+  <h2>The role, and the three questions it produced</h2>
+  <p class="sub" id="role-line"></p>
+  <div class="qs" id="questions"></div>
+
+  <h2>Two screens, same questions</h2>
+  <p class="sub">Pick a candidate. The answers below are fixture transcripts, labelled as such, so the rubric can be seen working on the same three questions with two different people.</p>
+  <div class="cards" id="cards"></div>
+  <div id="detail"></div>
+
+  <h2>The recruiter card</h2>
+  <div class="panel" id="card"></div>
+
+  <h2>How the rubric works</h2>
+  <div class="panel">
+    <p>Five criteria per answer, each scored 0 to 5, with published weights: coverage of what the question asked 0.35, specificity 0.25, structure 0.15, length 0.10, pace 0.15. The overall score is the mean across answers, scaled to 100.</p>
+    <p style="margin-top:10px">Delivery is scored on purpose. A voice screen measures whether you can answer out loud in the time given, and pace and filler rate are the two things a recruiter notices before they notice the content. Structure only earns full marks when the answer names a cause or a result, because "then" and "because" are words anyone uses while saying nothing.</p>
+    <p style="margin-top:10px">The verdict bands are 70 and above advance, 50 to 69 hold, below 50 reject. The decisive moment is the answer furthest from the candidate's own average, because that is the one a recruiter remembers.</p>
+    <p style="margin-top:10px">No model call anywhere in this page. The transcript is text, the rubric is arithmetic, and the same input gives the same card every time.</p>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+<script id="results" type="application/json">{"generated_at": "2026-12-19 08:34 UTC", "role": {"title": "AI Engineer, AI Agents (Healthcare)", "company": "100ms", "url": "https://jobs.lever.co/100ms/4c9f19c7-4432-4394-ba93-167319c68adc", "family": "ml", "questions": [{"text": "Tell me about an evaluation you built. What did it catch that a human review missed?"}, {"text": "Describe a model you shipped and then had to change. What told you it was wrong?"}, {"text": "How do you separate a retrieval problem from a generation problem when the answer is bad?"}]}, "candidates": [{"label": "Strong candidate (fixture)", "file": "fixtures/transcripts/strong.txt", "score": 77.4, "verdict": "advance", "delivery": {"words": 230, "seconds": 80, "wpm": 172.5, "filler_rate": 0.8}, "answers": [{"index": 1, "question": "Tell me about an evaluation you built. What did it catch that a human review missed?", "family": "ml", "keywords": ["eval", "precision", "recall", "baseline", "prompt", "retrieval", "judge", "label"], "at": 5, "answer": "I built a tool-calling evaluation from 75 real call logs, and a model wrote 212 turns anchored on those logs. Rules scored the numbers, dates and pincodes, and a model judged the names and free text. Two reviewers disagreed on 18 of 230 labels, so I dropped those rather than pick a winner. It caught a model that looked good on average but failed every mid-call language switch, which human review had missed because reviewers only listened to the English calls.", "rubric": {"criteria": {"coverage": 3.75, "specificity": 5.0, "structure": 5.0, "length": 5.0, "pace": 3.5}, "score": 4.34, "words": 81, "seconds": 26, "wpm": 186.9, "filler_rate": 2.5}}, {"index": 2, "question": "Describe a model you shipped and then had to change. What told you it was wrong?", "family": "ml", "keywords": ["eval", "precision", "recall", "baseline", "prompt", "retrieval", "judge", "label"], "at": 35, "answer": "I shipped GPT-4.1 into a voice bot and changed it three weeks later. What told me was the tail, not the average: translated turns were at 1.8 seconds against a 1.2 second budget, while the median looked fine at 1.0. I added a fallback route for translated turns and the tail came down to 1.3. The lesson I kept was to judge a model on p95 per language, never on the mean.", "rubric": {"criteria": {"coverage": 1.25, "specificity": 5.0, "structure": 5.0, "length": 5.0, "pace": 3.5}, "score": 3.46, "words": 72, "seconds": 24, "wpm": 180.0, "filler_rate": 0.0}}, {"index": 3, "question": "How do you separate a retrieval problem from a generation problem when the answer is bad?", "family": "ml", "keywords": ["eval", "precision", "recall", "baseline", "prompt", "retrieval", "judge", "label"], "at": 63, "answer": "I run the same question twice. Once with the retrieved chunks printed out, and once with those chunks pasted into the prompt as plain text. If the answer improves when the text is pasted, the retrieval is the problem. If it stays wrong with perfect context, it is the prompt or the model. That split took our bad answers from 30 percent to 9 percent in one afternoon, and it is the first thing I check now.", "rubric": {"criteria": {"coverage": 3.75, "specificity": 3.5, "structure": 2.5, "length": 5.0, "pace": 5.0}, "score": 3.81, "words": 77, "seconds": 30, "wpm": 154.0, "filler_rate": 0.0}}], "card": {"verdict": "advance", "verdict_line": "Advance to a real conversation.", "score": 77.4, "strengths": [{"question": "Tell me about an evaluation you built. What did it catch that a human review missed?", "at": 5, "quote": "I built a tool-calling evaluation from 75 real call logs, and a model wrote 212 turns anchored on those logs. Rules scored the numbers, dates and pincodes, and a model judged the...", "why": "Concrete numbers, so the claim can be checked."}, {"question": "How do you separate a retrieval problem from a generation problem when the answer is bad?", "at": 63, "quote": "I run the same question twice. Once with the retrieved chunks printed out, and once with those chunks pasted into the prompt as plain text. If the answer improves when the text is...", "why": "Clear enough to follow, without the specifics a screen wants."}, {"question": "Describe a model you shipped and then had to change. What told you it was wrong?", "at": 35, "quote": "I shipped GPT-4.1 into a voice bot and changed it three weeks later. What told me was the tail, not the average: translated turns were at 1.8 seconds against a 1.2 second budget,...", "why": "Concrete numbers, so the claim can be checked."}], "risks": [{"question": "Describe a model you shipped and then had to change. What told you it was wrong?", "at": 35, "quote": "I shipped GPT-4.1 into a voice bot and changed it three weeks later. What told me was the tail, not the average: translated turns were at 1.8 seconds against a 1.2 second budget,...", "why": "Missed what the question was actually asking."}], "decisive": {"question": "Tell me about an evaluation you built. What did it catch that a human review missed?", "at": 5, "quote": "I built a tool-calling evaluation from 75 real call logs, and a model wrote 212 turns anchored on those logs. Rules scored the numbers, dates and pincodes, and a model judged the...", "score": 4.34, "why": "This answer sat furthest from the candidate's own average, which is what a recruiter ends up remembering."}, "delivery": {"words": 230, "seconds": 80, "wpm": 172.5, "filler_rate": 0.8}}}, {"label": "Weak candidate (fixture)", "file": "fixtures/transcripts/weak.txt", "score": 43.8, "verdict": "reject", "delivery": {"words": 122, "seconds": 45, "wpm": 162.7, "filler_rate": 3.1}, "answers": [{"index": 1, "question": "Tell me about an evaluation you built. What did it catch that a human review missed?", "family": "ml", "keywords": ["eval", "precision", "recall", "baseline", "prompt", "retrieval", "judge", "label"], "at": 5, "answer": "Um, we had an evaluation, yes. It was kind of a normal eval where we looked at the answers and scored them. I think it caught some things, you know, like the model was not always right. It was useful overall for the team.", "rubric": {"criteria": {"coverage": 1.25, "specificity": 0.0, "structure": 2.5, "length": 5.0, "pace": 5.0}, "score": 2.06, "words": 44, "seconds": 16, "wpm": 165.0, "filler_rate": 6.8}}, {"index": 2, "question": "Describe a model you shipped and then had to change. What told you it was wrong?", "family": "ml", "keywords": ["eval", "precision", "recall", "baseline", "prompt", "retrieval", "judge", "label"], "at": 25, "answer": "We shipped a model and then we changed it later because it was not working well. The team looked at it and we decided to try something else. It got better after that, I guess. It was mostly a team decision.", "rubric": {"criteria": {"coverage": 0.0, "specificity": 0.0, "structure": 3.5, "length": 5.0, "pace": 5.0}, "score": 1.77, "words": 41, "seconds": 15, "wpm": 164.0, "filler_rate": 2.4}}, {"index": 3, "question": "How do you separate a retrieval problem from a generation problem when the answer is bad?", "family": "ml", "keywords": ["eval", "precision", "recall", "baseline", "prompt", "retrieval", "judge", "label"], "at": 44, "answer": "That is a good question. Usually you check both of them. If the retrieval is bad then you fix the retrieval, and if the generation is bad you fix the prompt. We did that and it improved.", "rubric": {"criteria": {"coverage": 3.75, "specificity": 0.0, "structure": 2.5, "length": 3.0, "pace": 5.0}, "score": 2.74, "words": 37, "seconds": 14, "wpm": 158.6, "filler_rate": 0.0}}], "card": {"verdict": "reject", "verdict_line": "Reject. The answers did not show the work.", "score": 43.8, "strengths": [], "risks": [{"question": "Describe a model you shipped and then had to change. What told you it was wrong?", "at": 25, "quote": "We shipped a model and then we changed it later because it was not working well. The team looked at it and we decided to try something else. It got better after that, I guess. It...", "why": "No number anywhere, so the size of the work is unknowable."}, {"question": "Tell me about an evaluation you built. What did it catch that a human review missed?", "at": 5, "quote": "Um, we had an evaluation, yes. It was kind of a normal eval where we looked at the answers and scored them. I think it caught some things, you know, like the model was not always...", "why": "No number anywhere, so the size of the work is unknowable."}, {"question": "How do you separate a retrieval problem from a generation problem when the answer is bad?", "at": 44, "quote": "That is a good question. Usually you check both of them. If the retrieval is bad then you fix the retrieval, and if the generation is bad you fix the prompt. We did that and it...", "why": "No number anywhere, so the size of the work is unknowable."}], "decisive": {"question": "How do you separate a retrieval problem from a generation problem when the answer is bad?", "at": 44, "quote": "That is a good question. Usually you check both of them. If the retrieval is bad then you fix the retrieval, and if the generation is bad you fix the prompt. We did that and it...", "score": 2.74, "why": "This answer sat furthest from the candidate's own average, which is what a recruiter ends up remembering."}, "delivery": {"words": 122, "seconds": 45, "wpm": 162.7, "filler_rate": 3.1}}}]}</script>
+<script>
+const R = JSON.parse(document.getElementById('results').textContent);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss = t => String(Math.floor(t/60)).padStart(2,'0') + ':' + String(t%60).padStart(2,'0');
+const critLabel = {coverage:'coverage', specificity:'specificity', structure:'structure', length:'length', pace:'pace'};
+
+document.getElementById('role-line').innerHTML =
+  esc(R.role.title) + ' at ' + esc(R.role.company) + '. <a href="' + esc(R.role.url) + '" target="_blank" rel="noopener">The posting</a>. Questions chosen by the ' + esc(R.role.family) + ' family of the role text.';
+
+document.getElementById('questions').innerHTML = R.role.questions.map((q, i) =>
+  '<div class="q"><span class="n">Q' + (i+1) + '</span>' + esc(q.text) + '</div>').join('');
+
+const cardsEl = document.getElementById('cards');
+cardsEl.innerHTML = R.candidates.map((c, i) =>
+  '<button class="cand" data-i="' + i + '" aria-pressed="' + (i === 0) + '">' +
+  '<div class="top"><div><h3>' + esc(c.label) + '</h3>' +
+  '<span class="verdict ' + c.card.verdict + '">' + c.card.verdict + '</span></div>' +
+  '<div class="score">' + c.score + '<small>/100</small></div></div>' +
+  '<div class="line">' + esc(c.card.verdict_line) + '</div>' +
+  '<div class="stats"><span>' + c.delivery.words + ' words</span><span>' + c.delivery.seconds + 's</span>' +
+  '<span>' + c.delivery.wpm + ' wpm</span><span>' + c.delivery.filler_rate + ' fillers per 100 words</span></div>' +
+  '</button>').join('');
+
+function detail(c) {
+  document.getElementById('detail').innerHTML = c.answers.map(a =>
+    '<div class="answer"><div class="head"><div class="qt"><span class="at">' + mmss(a.at) + '</span> Q' + a.index + '. ' + esc(a.question) + '</div>' +
+    '<div class="sc">' + a.rubric.score.toFixed(2) + '<span style="font-size:11px;color:#6f7b8a">/5</span></div></div>' +
+    '<div class="say">' + esc(a.answer) + '</div>' +
+    Object.keys(critLabel).map(k =>
+      '<div class="crit"><span>' + critLabel[k] + '</span><span class="bar"><i style="width:' +
+      (a.rubric.criteria[k] / 5 * 100) + '%"></i></span><span>' + a.rubric.criteria[k].toFixed(1) + '</span></div>').join('') +
+    '</div>').join('');
+
+  const c2 = c.card;
+  const block = (title, items) => items.length ? '<h3 style="margin-top:18px">' + title + '</h3><div class="moments">' +
+    items.map(m => '<div class="moment"><div class="qt"><span class="at">' + mmss(m.at) + '</span> ' + esc(m.question) + '</div>' +
+      '<div class="why">' + esc(m.why) + '</div>' +
+      '<div class="say" style="margin-top:8px">' + esc(m.quote) + '</div></div>').join('') + '</div>' : '';
+
+  document.getElementById('card').innerHTML =
+    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">' +
+    '<div><h3>Recruiter card</h3><div style="font-size:19px;font-weight:600">' + esc(c.label) + '</div>' +
+    '<div class="sub" style="font-size:13px;margin-top:4px">' + esc(c2.verdict_line) + '</div></div>' +
+    '<div><span class="verdict ' + c2.verdict + '">' + c2.verdict + '</span> <span style="font:700 22px/1 ui-monospace,Menlo,monospace">' + c.score + '</span></div></div>' +
+    block('What earned it', c2.strengths) +
+    block('What to press on', c2.risks) +
+    (c2.decisive ? '<h3 style="margin-top:18px">The moment that decided it</h3><div class="moment">' +
+      '<div class="qt"><span class="at">' + mmss(c2.decisive.at) + '</span> ' + esc(c2.decisive.question) + '</div>' +
+      '<div class="why">' + esc(c2.decisive.why) + '</div>' +
+      '<div class="say" style="margin-top:8px">' + esc(c2.decisive.quote) + '</div></div>' : '');
+}
+detail(R.candidates[0]);
+cardsEl.addEventListener('click', e => {
+  const b = e.target.closest('.cand'); if (!b) return;
+  [...cardsEl.querySelectorAll('.cand')].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  detail(R.candidates[Number(b.dataset.i)]);
+});
+
+document.getElementById('footer').innerHTML =
+  'Questions generated from ' + esc(R.role.title) + ', scored on ' + R.candidates.length + ' transcripts on ' + esc(R.generated_at) + '. ' +
+  'Transcripts are written fixtures, labelled as fixtures, not real calls. ' +
+  '<br>Built by <a href="https://github.com/ByteTrooper/sixtysecond">sixtysecond</a>. Deterministic rubric, no model call, no API key.';
+</script>
+</body>
+</html>
