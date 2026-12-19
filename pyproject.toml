@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sixtysecond"
+version = "0.1.0"
+description = "A 60 second voice screen with a rubric and a recruiter card."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Harshith C"}]
+keywords = ["hiring", "voice", "screening", "rubric", "recruiting"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+sixtysecond = "sixtysecond.cli:main"
+
+[tool.setuptools]
+packages = ["sixtysecond"]
+
+[tool.setuptools.package-data]
+sixtysecond = ["template.html"]
