@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19 08:34 UTC",
+ "generated_at": "2026-12-19 08:35 UTC",
  "role": {
   "title": "AI Engineer, AI Agents (Healthcare)",
   "company": "100ms",
@@ -140,12 +140,6 @@
       "at": 63,
       "quote": "I run the same question twice. Once with the retrieved chunks printed out, and once with those chunks pasted into the prompt as plain text. If the answer improves when the text is...",
       "why": "Clear enough to follow, without the specifics a screen wants."
-     },
-     {
-      "question": "Describe a model you shipped and then had to change. What told you it was wrong?",
-      "at": 35,
-      "quote": "I shipped GPT-4.1 into a voice bot and changed it three weeks later. What told me was the tail, not the average: translated turns were at 1.8 seconds against a 1.2 second budget,...",
-      "why": "Concrete numbers, so the claim can be checked."
      }
     ],
     "risks": [

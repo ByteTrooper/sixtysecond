@@ -24,14 +24,17 @@ def build(analysis):
         "at": a["at"],
         "quote": _quote(a["answer"]),
         "why": _reason_best(a),
-    } for a in ranked[:3] if a["rubric"]["score"] >= 3.0]
+    } for a in ranked[:3] if a["rubric"]["score"] >= 3.5]
 
+    # An answer can earn a place or need pressing on, never both. The card reads as
+    # broken the moment the same quote appears under two opposite headings.
+    earned = {s["at"] for s in strengths}
     risks = [{
         "question": a["question"],
         "at": a["at"],
         "quote": _quote(a["answer"]),
         "why": _reason_worst(a),
-    } for a in ranked[::-1][:3] if a["rubric"]["score"] < 3.5]
+    } for a in ranked[::-1][:3] if a["rubric"]["score"] < 3.5 and a["at"] not in earned]
 
     median = sorted(a["rubric"]["score"] for a in answers)[len(answers) // 2] if answers else 0
     decisive = max(answers, key=lambda a: abs(a["rubric"]["score"] - median)) if answers else None
