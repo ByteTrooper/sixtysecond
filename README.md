@@ -41,7 +41,7 @@ Two choices worth defending:
 python3 -m sixtysecond all
 ```
 
-That scores every transcript in `fixtures/transcripts/` against `fixtures/role.txt` and writes `docs/results.json` plus `docs/index.html`. Python 3.9 or newer, standard library only.
+That scores every transcript in `fixtures/transcripts/` against `fixtures/role.txt` and writes `docs/results.json` plus `docs/index.html`. Python 3.10 or newer, standard library only.
 
 One transcript, human readable:
 

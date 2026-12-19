@@ -7,7 +7,7 @@ name = "sixtysecond"
 version = "0.1.0"
 description = "A 60 second voice screen with a rubric and a recruiter card."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "Harshith C"}]
 keywords = ["hiring", "voice", "screening", "rubric", "recruiting"]
